@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
+import { HOME_PAGE } from '@/router'
 
 export interface TagItem {
   path: string
@@ -34,7 +35,7 @@ export const useTagsStore = defineStore('tags', () => {
   // 初始化默认标签
   const initDefaultTags = () => {
     if (tags.value.length === 0) {
-      addTag('/home', '态势总览', false)
+      addTag(HOME_PAGE.fullPath, '态势总览', false)
     }
   }
 

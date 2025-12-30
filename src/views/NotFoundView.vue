@@ -8,17 +8,25 @@ defineOptions({
 
 <template>
   <div class="not-found-container">
-    <el-card>
-      <template #header>
-        <span>页面不存在~</span>
+    <el-empty>
+      <template #description>
+        页面不存在~
       </template>
-      <p>11</p>
-    </el-card>
+    </el-empty>
+    <div class="btns">
+      <el-button type="primary" @click="$router.push('/')">回到首页</el-button>
+    </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .not-found-container {
   height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.btns {
+  margin-left: 100px;
 }
 </style>

@@ -12,7 +12,7 @@ const props = defineProps<{
 
 const route = useRoute()
 
-const TITLE = 'vue3-uni'
+const TITLE = 'vue3-uni-admin'
 const logoTitle = ref(TITLE)
 
 watch(() => props.collapse, (_collapse) => {
@@ -68,7 +68,6 @@ const defaultActive = computed(() => {
     <div class="sidebar-header">
       <img src="../../assets/logo.svg" alt="logo" class="system-title-collapse">
       <h1 v-if="!collapse" class="system-title">{{ logoTitle }}</h1>
-      <!-- <h1 v-else class="system-title-collapse">智</h1> -->
     </div>
 
     <!-- 菜单 -->
@@ -112,7 +111,7 @@ const defaultActive = computed(() => {
 
   .system-title {
     color: #ffffff;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: bold;
     margin: 0;
     margin-left: 10px;

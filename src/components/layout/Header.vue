@@ -5,6 +5,7 @@ import { Fold, Expand, Refresh, FullScreen, Minus, ArrowDown, MoreFilled } from 
 import { ElMessage } from 'element-plus'
 import { useTagsStore } from '../../stores/tags'
 import { useLayoutStore } from '../../stores/layout'
+import { HOME_PAGE } from '@/router'
 
 const route = useRoute()
 const router = useRouter()
@@ -18,7 +19,7 @@ onMounted(() => {
 
   // 如果当前路由有标题，也添加
   if (route.meta?.title) {
-    tagsStore.addTag(route.path, route.meta.title as string, route.path !== '/home')
+    tagsStore.addTag(route.path, route.meta.title as string, route.path !== HOME_PAGE.fullPath)
   }
 })
 
@@ -27,7 +28,7 @@ watch(
   () => route.path,
   (newPath) => {
     if (route.meta?.title) {
-      tagsStore.addTag(newPath, route.meta.title as string, newPath !== '/home')
+      tagsStore.addTag(newPath, route.meta.title as string, newPath !== HOME_PAGE.fullPath)
     }
   },
   { immediate: true },

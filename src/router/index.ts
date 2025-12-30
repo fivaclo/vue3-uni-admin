@@ -1,22 +1,29 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import Layout from '../components/layout/Layout.vue'
 
+export const HOME_PAGE = {
+  path: 'home',
+  fullPath: '/home',
+  name: 'home',
+  icon: 'House'
+}
+
 // 路由配置 - 单一数据源
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: Layout,
-    redirect: '/home',
+    redirect: HOME_PAGE.fullPath,
     children: [
       {
-        path: 'home',
-        name: 'home',
+        path: HOME_PAGE.path,
+        name: HOME_PAGE.name,
         component: () => import('../views/SituationView.vue'),
-        meta: { title: '态势总览', icon: 'House' },
+        meta: { title: '工作台', icon: HOME_PAGE.icon },
       },
       {
         path: 'perception',
-        meta: { title: '全域感知', icon: 'View' },
+        meta: { title: '数智大屏', icon: 'View' },
         children: [
           {
             path: 'video',
@@ -82,7 +89,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         path: 'workorder',
-        meta: { title: '智能工单', icon: 'Edit' },
+        meta: { title: '表单表格', icon: 'Edit' },
         children: [
           {
             path: 'create',
@@ -123,7 +130,7 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '数字基座', icon: 'Grid' },
       },
       {
-        path: 'not-found',
+        path: '/:pathMatch(.*)*',
         name: 'not-found',
         component: () => import('@/views/NotFoundView.vue'),
         meta: { title: '页面不存在', icon: 'Empty', hidenMenu: true },

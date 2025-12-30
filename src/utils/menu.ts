@@ -51,7 +51,7 @@ export function generateMenuFromRoutes(
 
   for (const route of routes) {
     // 跳过没有 meta.title 的路由（这些是中间路由，不需要显示在菜单中）
-    if (!route.meta?.title) {
+    if (!route.meta?.title || route.meta?.hidenMenu) {
       // 如果有子路由，递归处理子路由
       if (route.children && route.children.length > 0) {
         const childMenus = generateMenuFromRoutes(
