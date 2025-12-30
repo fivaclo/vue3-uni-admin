@@ -34,7 +34,7 @@ export const useTagsStore = defineStore('tags', () => {
   // 初始化默认标签
   const initDefaultTags = () => {
     if (tags.value.length === 0) {
-      addTag('/perception/monitor', '设备在途监控', false)
+      addTag('/home', '态势总览', false)
     }
   }
 

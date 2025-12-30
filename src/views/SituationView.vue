@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // 定义组件名称，必须与路由的 name 匹配
 defineOptions({
-  name: 'situation',
+  name: 'home',
 })
 </script>
 
 <template>
-  <div class="situation-container">
+  <div class="home-container">
     <el-card>
       <template #header>
         <span>态势总览</span>
@@ -17,7 +17,7 @@ defineOptions({
 </template>
 
 <style scoped lang="scss">
-.situation-container {
+.home-container {
   height: 100%;
 }
 </style>

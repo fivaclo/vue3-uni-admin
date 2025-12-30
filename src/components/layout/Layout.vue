@@ -56,7 +56,7 @@ const cachedViews = computed(() => {
       <el-main class="layout-content">
         <RouterView v-slot="{ Component, route: routeItem }">
           <KeepAlive :include="cachedViews">
-            <component :is="Component" :key="routeItem.path" />
+            <component :is="Component" :key="`${routeItem.path}-${layoutStore.refreshKey}`" />
           </KeepAlive>
         </RouterView>
       </el-main>

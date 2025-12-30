@@ -12,6 +12,20 @@ const props = defineProps<{
 
 const route = useRoute()
 
+const TITLE = 'vue3-uni'
+const logoTitle = ref(TITLE)
+
+watch(() => props.collapse, (_collapse) => {
+  if (_collapse) {
+    logoTitle.value = ''
+  }
+  else {
+    setTimeout(() => {
+      logoTitle.value = TITLE
+    }, 300);
+  }
+})
+
 // 从路由配置自动生成菜单数据
 const menuItems = computed(() => {
   // 获取 Layout 组件的子路由
@@ -52,8 +66,9 @@ const defaultActive = computed(() => {
   <div class="sidebar-container">
     <!-- 系统标题 -->
     <div class="sidebar-header">
-      <h1 v-if="!collapse" class="system-title">智慧云脑</h1>
-      <h1 v-else class="system-title-collapse">智</h1>
+      <img src="../../assets/logo.svg" alt="logo" class="system-title-collapse">
+      <h1 v-if="!collapse" class="system-title">{{ logoTitle }}</h1>
+      <!-- <h1 v-else class="system-title-collapse">智</h1> -->
     </div>
 
     <!-- 菜单 -->
@@ -90,21 +105,22 @@ const defaultActive = computed(() => {
   height: 60px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   background-color: #111827;
   border-bottom: 1px solid #374151;
+  padding-left: 20px;
 
   .system-title {
     color: #ffffff;
     font-size: 20px;
     font-weight: bold;
     margin: 0;
+    margin-left: 10px;
   }
 
   .system-title-collapse {
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: bold;
+    width: 30px;
+    height: 30px;
     margin: 0;
   }
 }

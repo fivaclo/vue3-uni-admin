@@ -6,11 +6,11 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: Layout,
-    redirect: '/perception/monitor',
+    redirect: '/home',
     children: [
       {
-        path: 'situation',
-        name: 'situation',
+        path: 'home',
+        name: 'home',
         component: () => import('../views/SituationView.vue'),
         meta: { title: '态势总览', icon: 'House' },
       },
@@ -122,6 +122,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('../views/BaseView.vue'),
         meta: { title: '数字基座', icon: 'Grid' },
       },
+      {
+        path: 'not-found',
+        name: 'not-found',
+        component: () => import('@/views/NotFoundView.vue'),
+        meta: { title: '页面不存在', icon: 'Empty', hidenMenu: true },
+      }
     ],
   },
 ]
